@@ -30,9 +30,7 @@ PRODUCT_PACKAGES_DEBUG += \
 
 PRODUCT_PACKAGES := \
     bootctrl.mt6877 \
-    libgptutils \
-    libz \
-    libcutils
+    bootctrl.mt6877.recovery
 
 PRODUCT_PACKAGES += \
     otapreopt_script \
@@ -54,13 +52,6 @@ PRODUCT_SHIPPING_API_LEVEL := 30
 PRODUCT_PACKAGES += \
     android.hardware.fastboot@1.0-impl-mock \
     fastbootd
-
-# Gatekeeper
-PRODUCT_PACKAGES += \
-	android.hardware.gatekeeper@1.0-service
-
-PRODUCT_COPY_FILES += \
-	$(OUT_DIR)/target/product/fleur/vendor/bin/hw/android.hardware.gatekeeper@1.0-service:$(TARGET_COPY_OUT_RECOVERY)/root/system/bin/android.hardware.gatekeeper@1.0-service
 
 # Additional Libraries
 TARGET_RECOVERY_DEVICE_MODULES += \
