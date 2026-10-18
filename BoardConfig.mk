@@ -23,6 +23,9 @@ AB_OTA_PARTITIONS += \
     system_ext \
     vbmeta_vendor
 
+# Apex
+TW_EXCLUDE_APEX := true
+
 # Recovery as Boot
 BOARD_USES_RECOVERY_AS_BOOT := true
 
