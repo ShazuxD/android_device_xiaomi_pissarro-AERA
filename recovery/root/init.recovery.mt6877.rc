@@ -30,6 +30,35 @@ on post-fs
 
     start mtk.plpath.utils.link
 
+on post-fs-data
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/0-005a/activate
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/0-005a/duration
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/1-005a/activate
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/1-005a/duration
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/2-005a/activate
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/2-005a/duration
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/3-005a/activate
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/3-005a/duration
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/0-005a/activate
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/0-005a/duration
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/0-005a/cont
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/0-005a/index
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/0-005a/gain
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/1-005a/activate
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/1-005a/duration
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/1-005a/cont
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/1-005a/index
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/1-005a/gain
+    chmod 0666 /sys/devices/platform/11e00000.i2c0/i2c-0/0-005a/cont
+    chmod 0666 /sys/devices/platform/11e00000.i2c0/i2c-0/0-005a/activate
+    chmod 0666 /sys/devices/platform/11e00000.i2c0/i2c-0/0-005a/duration
+    chmod 0666 /sys/devices/platform/11e00000.i2c0/i2c-0/0-005a/index
+    chmod 0666 /sys/devices/platform/11e00000.i2c0/i2c-0/0-005a/gain
+    chmod 0666 /sys/devices/platform/11e00000.i2c0/i2c-0/0-005a/state
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/0-005a/state
+    write /sys/bus/i2c/drivers/awinic_haptic/0-005a/state "1"
+    write /sys/devices/platform/11e00000.i2c0/i2c-0/0-005a/state "1"
+
 on property:ro.crypto.state=encrypted && property:ro.crypto.type=file
     install_keyring
 
