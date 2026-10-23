@@ -28,7 +28,7 @@ PRODUCT_PACKAGES_DEBUG += \
     bootctrl \
     update_engine_client
 
-PRODUCT_PACKAGES := \
+PRODUCT_PACKAGES += \
     bootctrl.mt6877 \
     bootctrl.mt6877.recovery
 
