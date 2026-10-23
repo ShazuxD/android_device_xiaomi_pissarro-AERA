@@ -141,3 +141,10 @@ on property:twrp.all.users.decrypted=true
 on boot
     start health-hal-2-1
     start vibratorfeature-hal-service
+
+# Fix flashlight on orangefox
+on property:ro.orangefox.boot=1
+    mkdir /tmp/flashlight
+    write /tmp/flashlight/max_brightness "208"
+    symlink /sys/class/leds/torch-light0/brightness /tmp/flashlight/brightness
+    symlink /sys/class/leds/torch-light0 /sys/class/leds/flashlight
