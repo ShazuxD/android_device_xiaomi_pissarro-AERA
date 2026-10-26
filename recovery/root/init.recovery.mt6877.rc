@@ -135,6 +135,9 @@ on boot
     write /sys/bus/i2c/drivers/awinic_haptic/0-005a/state "1"
     write /sys/devices/platform/11e00000.i2c0/i2c-0/0-005a/state "1"
 
+on property:init.svc.vibratorfeature-hal-service=running
+    exec_background u:r:recovery:s0 root -- /system/bin/sh -c "sleep 5; stop vibratorfeature-hal-service"
+
 # Fix flashlight on orangefox
 on property:ro.orangefox.boot=1
     mkdir /tmp/flashlight
