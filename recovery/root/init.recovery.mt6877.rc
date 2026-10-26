@@ -68,6 +68,12 @@ service gatekeeper-1-0 /system/bin/android.hardware.gatekeeper@1.0-service
     disabled
     seclabel u:r:recovery:s0
 
+service vibratorfeature-hal-service /vendor/bin/hw/vendor.xiaomi.hardware.vibratorfeature.service
+     class hal 
+     user root 
+     group root input system 
+     seclabel u:r:recovery:s0
+
 service keymaster-4-0-beanpod /system/bin/android.hardware.keymaster@4.0-service.beanpod
     interface android.hardware.keymaster@4.0::IKeymasterDevice default
     user root
@@ -105,3 +111,36 @@ on property:twrp.all.users.decrypted=true
 
 on boot
     start health-hal-2-1
+    start vibratorfeature-hal-service
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/0-005a/custom_wave
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/1-005a/custom_wave
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/2-005a/custom_wave
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/3-005a/custom_wave
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/7-005a/custom_wave
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/9-005a/custom_wave
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/7-005a/custom_wave
+    chmod 0666 /sys/class/qcom-haptics/lra_calibration
+    chmod 0666 /sys/class/qcom-haptics/lra_impedance
+    chmod 0666 /sys/bus/i2c/drivers/aw8624_haptic/2-005a/custom_wave
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/2-005a/custom_wave
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/2-0058/custom_wave
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/2-005a/custom_wave
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/3-005a/custom_wave
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/0-005a/custom_wave
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/3-005a/custom_wave
+    chmod 0666 /sys/bus/i2c/drivers/awinic_haptic/7-005a/custom_wave
+    chmod 0666 /sys/bus/i2c/drivers/aw8697_haptic/7-005a/custom_wave
+    chmod 0666 /sys/class/qcom-haptics/lra_calibration
+    chmod 0666 /sys/class/qcom-haptics/lra_impedance
+    write /sys/bus/i2c/drivers/awinic_haptic/0-005a/state "1"
+    write /sys/devices/platform/11e00000.i2c0/i2c-0/0-005a/state "1"
+
+on property:init.svc.vibratorfeature-hal-service=running
+    exec_background u:r:recovery:s0 root -- /system/bin/sh -c "sleep 5; stop vibratorfeature-hal-service"
+
+# Fix flashlight on orangefox
+on property:ro.orangefox.boot=1
+    mkdir /tmp/flashlight
+    write /tmp/flashlight/max_brightness "208"
+    symlink /sys/class/leds/torch-light0/brightness /tmp/flashlight/brightness
+    symlink /sys/class/leds/torch-light0 /sys/class/leds/flashlight
