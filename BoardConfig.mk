@@ -16,12 +16,14 @@ BUILD_BROKEN_ELF_PREBUILT_PRODUCT_COPY_FILES := true
 AB_OTA_UPDATER := true
 
 AB_OTA_PARTITIONS += \
-    system \
     boot \
-    vendor \
-    vbmeta_system \
-    product \
+    dtbo \
+    system \
     system_ext \
+    product \
+    vendor \
+    vbmeta \
+    vbmeta_system \
     vbmeta_vendor
 
 # Apex
