@@ -48,7 +48,7 @@ Current state of features (from [here](https://twrp.me/faq/OfficialMaintainer.ht
 - [x] input devices via USB (USB-OTG) - keyboard, mouse and disks (not supported by the device)
 - [x] USB mass storage export
 - [x] set brightness
-- [ ] vibrate
+- [x] vibrate
 - [x] screenshot
 - [x] partition SD card
 
