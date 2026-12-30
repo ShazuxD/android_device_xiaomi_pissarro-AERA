@@ -108,7 +108,7 @@ AERA_FL_PATH1 := /sys/class/leds/torch-light0
 AERA_BLOCK_OPERATIONS_AFTER_ROM_FLASH := 1
 
 # Set to 1 to include WLAN features
-AERA_ENABLE_WLAN := 0 # WLAN stack needs tuning
+AERA_ENABLE_WLAN := 1
 
 # Only ship root-provider modules for the device's Android kernel version
 # AERA_ROOT_MODULE_KERNELS := #pissarro is non-gki however modules can be loaded for wlan if they do not exist inline
